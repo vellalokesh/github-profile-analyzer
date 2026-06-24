@@ -8,8 +8,8 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: PORT
-        value: 4000
+      - key: DB_SSL
+        value: "true"
       - key: DB_HOST
         sync: false
       - key: DB_PORT
