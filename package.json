@@ -1,0 +1,22 @@
+{
+  "name": "github-profile-analyzer-api",
+  "version": "1.0.0",
+  "description": "Analyze GitHub public profiles and store insights in MySQL",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:init": "node scripts/init-db.js"
+  },
+  "keywords": ["github", "api", "mysql", "express", "profile-analyzer"],
+  "author": "Lokesh Vella",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-validator": "^7.2.1",
+    "mysql2": "^3.12.0"
+  }
+}

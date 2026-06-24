@@ -1,0 +1,63 @@
+{
+  "info": {
+    "_postman_id": "github-profile-analyzer-api",
+    "name": "GitHub Profile Analyzer API",
+    "description": "Analyze GitHub profiles and store insights in MySQL.\n\nBase URL: http://localhost:4000/api\n\n1. Run Health Check\n2. POST Analyze Profile (e.g. octocat)\n3. GET List Profiles\n4. GET Single Profile",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000/api"
+    },
+    {
+      "key": "username",
+      "value": "octocat"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Analyze Profile",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/profiles/analyze/{{username}}"
+      }
+    },
+    {
+      "name": "List All Profiles",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/profiles?limit=20&offset=0",
+          "host": ["{{baseUrl}}"],
+          "path": ["profiles"],
+          "query": [
+            { "key": "limit", "value": "20" },
+            { "key": "offset", "value": "0" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Single Profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/profiles/{{username}}"
+      }
+    },
+    {
+      "name": "Refresh Profile",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/profiles/{{username}}/refresh"
+      }
+    }
+  ]
+}
